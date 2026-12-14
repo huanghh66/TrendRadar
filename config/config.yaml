@@ -66,39 +66,15 @@ platforms:
   api_url: ""                            # 热榜数据 API 地址（留空使用默认地址）
                                         # 如果你自行部署了 newsnow，填入你的地址，如: https://your-domain.com/api/s
   sources:
-    - id: "toutiao"
-      name: "今日头条"
-      expected_domain: "toutiao.com"
-    - id: "baidu"
-      name: "百度热搜"
-      expected_domain: "baidu.com"
-    - id: "wallstreetcn-hot"
-      name: "华尔街见闻"
-      expected_domain: "wallstreetcn.com"
-    - id: "thepaper"
-      name: "澎湃新闻"
-      expected_domain: "thepaper.cn"
-    - id: "bilibili-hot-search"
-      name: "bilibili 热搜"
-      expected_domain: "bilibili.com"
-    - id: "cls-hot"
-      name: "财联社热门"
-      expected_domain: "cls.cn"
-    - id: "ifeng"
-      name: "凤凰网"
-      expected_domain: "ifeng.com"
-    - id: "tieba"
-      name: "贴吧"
-      expected_domain: "baidu.com"
-    - id: "weibo"
-      name: "微博"
-      expected_domain: "weibo.com"
-    - id: "douyin"
-      name: "抖音"
-      expected_domain: "douyin.com"
     - id: "zhihu"
       name: "知乎"
       expected_domain: "zhihu.com"
+    - id: "cls-hot"
+      name: "财联社热门"
+      expected_domain: "cls.cn"
+    - id: "wallstreetcn-hot"
+      name: "华尔街见闻"
+      expected_domain: "wallstreetcn.com"
 
 
 
@@ -132,58 +108,33 @@ rss:
       url: "https://hnrss.org/frontpage"
 
     - id: "ruanyifeng"
-      name: "阮一峰的网络日志"
-      url: "http://www.ruanyifeng.com/blog/atom.xml"
-      enabled: false                  # 禁用
+      name: "阮一峰周刊"
+      url: "https://www.ruanyifeng.com/blog/atom.xml"
+      enabled: true
+      max_age_days: 7
       # max_age_days: 3               # 示例：推送 3 天内的文章（更新较慢的博客）
      
-    # ── AI 官方博客 ──
-    - id: "openai-blog"
-      name: "OpenAI Blog"
-      url: "https://openai.com/news/rss.xml"
-      max_age_days: 3
-
-    - id: "deepmind-blog"
-      name: "Google DeepMind"
-      url: "https://deepmind.google/blog/rss.xml"
-      max_age_days: 3
-
-    - id: "google-ai-blog"
-      name: "Google AI Blog"
-      url: "https://blog.google/technology/ai/rss/"
-      max_age_days: 3
-
-    - id: "google-research"
-      name: "Google Research"
-      url: "https://research.google/blog/rss/"
-      max_age_days: 5
-
-    - id: "hf-blog"
-      name: "Hugging Face Blog"
-      url: "https://huggingface.co/blog/feed.xml"
-      max_age_days: 5
-
-    # ── 行业媒体 ──
-    - id: "techcrunch-ai"
-      name: "TechCrunch AI"
-      url: "https://techcrunch.com/category/artificial-intelligence/feed/"
+    # ── 工程信号（知识库项目重点）──
+    - id: "github-trending"
+      name: "GitHub Trending"
+      url: "https://mshibanami.github.io/GitHubTrendingRSS/daily/all.xml"
       max_age_days: 2
 
+    - id: "infoq-cn"
+      name: "InfoQ 中文"
+      url: "https://www.infoq.cn/feed"
+      max_age_days: 3
+
+    - id: "oschina"
+      name: "开源中国"
+      url: "https://www.oschina.net/news/rss"
+      max_age_days: 3
+
+    # ── AI 行业动态 ──
     - id: "qbitai"
       name: "量子位"
       url: "https://www.qbitai.com/feed"
       max_age_days: 2
-
-    # ── 个人博客 / 播客 ──
-    - id: "simon-willison"
-      name: "Simon Willison"
-      url: "https://simonwillison.net/atom/everything/"
-      max_age_days: 3
-
-    - id: "latent-space"
-      name: "Latent Space"
-      url: "https://www.latent.space/feed"
-      max_age_days: 7
 
     # 自定义源示例
     # - id: "custom-feed"
@@ -516,7 +467,7 @@ ai_analysis:
   max_news_for_analysis: 150        # 参与分析的新闻数量上限（控制 token 成本的关键项）
                                     # 热榜优先占用配额，RSS 用剩余配额，独立展示区不受此限制
 
-  include_rss: false                # 是否包含 RSS 内容进行分析（true=包含, false=不包含）
+  include_rss: true                 # 是否包含 RSS 内容进行分析（true=包含, false=不包含）
   include_web_search: true          # 是否把联网搜索结果（含摘要）一起给 AI 分析（true=包含, false=不包含）
   search_summary_max_chars: 300     # 每条联网搜索结果最多发给 AI 多少字的摘要（控制 AI 费用）
   include_standalone: true          # 是否纳入独立展示区数据（true=纳入, false=不纳入）
